@@ -1213,7 +1213,7 @@
         if (audio) {
             audio.addEventListener('timeupdate', () => {
                 if (audio.currentTime >= audio.duration - 0.5) {
-                    audio.currentTime = 11;
+                    audio.currentTime = 0;
                     audio.play();
                 }
             });
