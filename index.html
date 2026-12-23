@@ -1119,7 +1119,7 @@
                         <div class="bank-name">Bank BCA</div>
                         <div class="account-box" onclick="salinNoRek('2880385219', this)">
                             <div class="acc-left">
-                                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+                                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
                                 <span class="num-text">2880385219</span>
                             </div>
                             <svg class="icon-svg" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
@@ -1209,7 +1209,7 @@
         const musicBtn = document.getElementById('music-toggle-btn');
         let wasPlayingBeforeBackground = false;
         
-        // Memastikan musik diputar mulai detik ke-11 dan looping kembali ke detik ke-11
+        // Memastikan musik diputar mulai dari awal dan looping kembali ke awal
         if (audio) {
             audio.addEventListener('timeupdate', () => {
                 if (audio.currentTime >= audio.duration - 0.5) {
@@ -1272,7 +1272,7 @@
             cover.classList.add('slide-down'); 
             
             if (audio && musicBtn) {
-                audio.currentTime = 11; // Mulai dari detik ke-11 saat dibuka
+                audio.currentTime = 0; // Mulai dari awal saat dibuka
                 audio.play().then(() => {
                     musicBtn.classList.add('music-rotating');
                 }).catch(err => console.log("Autoplay musik diblokir browser."));
@@ -1344,9 +1344,6 @@
             if (!audio || !musicBtn) return;
             const iconSvg = document.getElementById('music-icon-svg');
             if (audio.paused) {
-                if (audio.currentTime < 11) {
-                    audio.currentTime = 11;
-                }
                 audio.play();
                 musicBtn.classList.add('music-rotating');
                 if (iconSvg) iconSvg.innerHTML = `<path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>`;
